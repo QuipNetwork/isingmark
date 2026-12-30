@@ -196,7 +196,8 @@ pub(super) async fn drive_controlled(
                         break;
                     }
                     Some(miner_msg::Msg::Hello(_) | miner_msg::Msg::Ready(_) | miner_msg::Msg::Status(_)
-                        | miner_msg::Msg::Capabilities(_) | miner_msg::Msg::LeaseDone(_)) | None => {}
+                        | miner_msg::Msg::Capabilities(_) | miner_msg::Msg::LeaseDone(_)
+                        | miner_msg::Msg::CalibrateDone(_)) | None => {}
                 }
             }
         }
@@ -239,7 +240,8 @@ pub(super) async fn drive_controlled(
                     | miner_msg::Msg::Ready(_)
                     | miner_msg::Msg::Status(_)
                     | miner_msg::Msg::Capabilities(_)
-                    | miner_msg::Msg::LeaseDone(_),
+                    | miner_msg::Msg::LeaseDone(_)
+                    | miner_msg::Msg::CalibrateDone(_),
                 )
                 | None => true,
             };

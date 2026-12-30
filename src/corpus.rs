@@ -384,6 +384,7 @@ fn draw_job(nonce: &[u8; 32], spec: &TopologySpec, generation: usize) -> Option<
             order_id: vec![],
         }),
         generator: None,
+        ..Job::default()
     })
 }
 
