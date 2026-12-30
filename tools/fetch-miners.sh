@@ -42,7 +42,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-QUIP_SOLVER_DWAVE_REPO="${QUIP_SOLVER_DWAVE_REPO:-https://gitlab.com/quip.network/quip-solver-dwave.git}"
+QUIP_SOLVER_DWAVE_REPO="${QUIP_SOLVER_DWAVE_REPO:-https://github.com/QuipNetwork/quip-solver-dwave.git}"
 GITLAB_API="${GITLAB_API:-https://gitlab.com/api/v4}"
 
 # ---------------------------------------------------------------------------
