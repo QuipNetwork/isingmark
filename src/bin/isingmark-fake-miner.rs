@@ -408,6 +408,7 @@ fn solve(
             Solution {
                 spins: encode_spins_packed(&spins),
                 energy_milli: true_energy + energy_lie_milli,
+                ..Default::default()
             }
         })
         .collect();
@@ -419,6 +420,7 @@ fn solve(
         solutions.push(Solution {
             spins: encode_spins_packed(&spins),
             energy_milli: true_energy + energy_lie_milli,
+            ..Default::default()
         });
     }
 
@@ -430,6 +432,7 @@ fn solve(
                 solutions.push(Solution {
                     spins: packed.clone(),
                     energy_milli: true_energy + energy_lie_milli,
+                    ..Default::default()
                 });
             }
         }
@@ -608,6 +611,7 @@ async fn run() -> Result<(), ExitCode> {
                     jobs_done: u64::from(jobs_seen),
                     abandoned_generation: 0,
                     sampler_stats: std::collections::HashMap::default(),
+                    ..Default::default()
                 })))
                 .await
                 .map_err(|_| ExitCode::InternalFatal)?;
@@ -704,7 +708,8 @@ async fn run() -> Result<(), ExitCode> {
             Some(
                 coord_msg::Msg::Cancel(_)
                 | coord_msg::Msg::SetTarget(_)
-                | coord_msg::Msg::GetCapabilities(_),
+                | coord_msg::Msg::GetCapabilities(_)
+                | coord_msg::Msg::Calibrate(_),
             )
             | None => {}
         }

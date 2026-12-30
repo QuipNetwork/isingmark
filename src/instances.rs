@@ -310,6 +310,7 @@ impl InstanceSource {
                 order_id: vec![],
             }),
             generator: None,
+            ..Job::default()
         })
     }
 }
