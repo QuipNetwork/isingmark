@@ -74,8 +74,8 @@ jobs:
       - name: Clippy
         run: |
           set -euo pipefail
-          cargo clippy --all-targets -- -D warnings
-          cargo clippy --all-targets --features plot -- -D warnings
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo clippy --locked --all-targets --features plot -- -D warnings
 
   test:
     runs-on: [self-hosted, linux, amd64, docker]
@@ -112,8 +112,8 @@ jobs:
       - name: Test
         run: |
           set -euo pipefail
-          cargo test --all-targets
-          cargo test --all-targets --features plot
+          cargo test --locked --all-targets
+          cargo test --locked --all-targets --features plot
 
   build:
     runs-on: [self-hosted, linux, amd64, docker]
@@ -134,4 +134,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Build with plot
-        run: cargo build --features plot
+        run: cargo build --locked --features plot
