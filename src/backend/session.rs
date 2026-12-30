@@ -42,7 +42,7 @@ use quip_proto::v1::{
 };
 use quip_protocol::scoring::{energy_milli, set_diversity};
 use quip_protocol::session::{check_welcome, PROTOCOL_VERSION};
-use quip_protocol::wire::{decode_i32_le, decode_spins_packed, encode_spins};
+use quip_protocol::wire::{decode_i32_le, decode_spins_packed};
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::net::UnixListener;
 use tokio::process::{ChildStderr, Command};
@@ -942,7 +942,8 @@ async fn drive_session(
                         | miner_msg::Msg::Ready(_)
                         | miner_msg::Msg::Status(_)
                         | miner_msg::Msg::Capabilities(_)
-                        | miner_msg::Msg::LeaseDone(_),
+                        | miner_msg::Msg::LeaseDone(_)
+                        | miner_msg::Msg::CalibrateDone(_),
                     )
                     | None => {}
                 }
@@ -1233,7 +1234,7 @@ fn build_result_record(
         .min_by_key(|(_, &e)| e)
         .map(|(i, &e)| (i, e));
     let best_energy_milli = best.map(|(_, e)| e);
-    let best_spins_hex = best.map(|(i, _)| hex_encode(&encode_spins(&spins_by_solution[i])));
+    let best_spins_hex = best.map(|(i, _)| hex_encode(&encode_spins_bytes(&spins_by_solution[i])));
     let diversity_milli = milli_round(set_diversity(&spins_by_solution));
     let (measured_reads, measured_sweeps, device_access_time_us) =
         result.meta.as_ref().map_or((None, None, 0), |m| {
@@ -1336,6 +1337,13 @@ fn reject_reason_text(reason: i32) -> String {
 /// Hex-encode `bytes`, lowercase with no separator. Matches the convention
 /// `record.rs` documents for `JobRecord::job_id` and the `hex_encode` every
 /// test file in this crate already defines locally.
+fn encode_spins_bytes(spins: &[i8]) -> Vec<u8> {
+    spins
+        .iter()
+        .map(|&s| if s > 0 { 0x01u8 } else { 0xFFu8 })
+        .collect()
+}
+
 fn hex_encode(bytes: &[u8]) -> String {
     bytes.iter().fold(String::new(), |mut out, b| {
         let _ = write!(out, "{b:02x}");
@@ -1398,6 +1406,7 @@ mod tests {
             solutions: vec![quip_proto::v1::Solution {
                 spins: quip_protocol::wire::encode_spins_packed(&[-1, 1]),
                 energy_milli: -2500,
+                ..Default::default()
             }],
             meta: None,
             ..Default::default()
@@ -1430,10 +1439,12 @@ mod tests {
                     quip_proto::v1::Solution {
                         spins: quip_protocol::wire::encode_spins_packed(&[1, 1]),
                         energy_milli: 500,
+                        ..Default::default()
                     },
                     quip_proto::v1::Solution {
                         spins: quip_protocol::wire::encode_spins_packed(&[-1, 1]),
                         energy_milli: if mismatch { 99 } else { -2500 },
+                        ..Default::default()
                     },
                 ],
                 ..Default::default()

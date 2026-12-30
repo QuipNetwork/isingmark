@@ -24,7 +24,18 @@ use isingmark::record::JobRecord;
 use isingmark::topology::{load_fixture, load_topology, TopologySpec};
 use quip_proto::v1::{Job, SetTarget};
 use quip_protocol::scoring::{energy_milli, set_diversity};
-use quip_protocol::wire::{decode_i32_le, decode_spins};
+use quip_protocol::wire::decode_i32_le;
+
+fn decode_spins(bytes: &[u8]) -> Result<Vec<i8>, u8> {
+    bytes
+        .iter()
+        .map(|&b| match b {
+            0x01 => Ok(1i8),
+            0xFF => Ok(-1i8),
+            other => Err(other),
+        })
+        .collect()
+}
 
 /// Draw `count` deterministic jobs against `spec`. `deadline_ms: 0` means
 /// "no deadline" on the wire; a small nonzero constant (as

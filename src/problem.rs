@@ -14,9 +14,9 @@
 //! `crates/quip-coordinator/src/drive/topology_spec.rs`) — there is no chain
 //! in benchmark mode to read a real one from — so this does the same.
 
+use ising_generators::random::derive_nonce;
 use quip_proto::v1::{ising_problem, CoefficientEncoding, IsingProblem, Job, JobKind, Provenance};
 use quip_protocol::chacha8::draw_ising_milli;
-use quip_protocol::derive::derive_nonce;
 use quip_protocol::wire::encode_i32_le;
 
 use crate::topology::TopologySpec;
@@ -116,6 +116,7 @@ impl ProblemSource {
                 order_id: vec![],
             }),
             generator: None,
+            ..Job::default()
         })
     }
 }
