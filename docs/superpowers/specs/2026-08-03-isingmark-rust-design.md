@@ -32,7 +32,7 @@ Three gaps in the Python tree drove the decision:
 
 ## Dependencies
 
-Source repo: `https://gitlab.com/quip.network/quip-miner.git`, branch `v0.3`.
+Source repo: `https://github.com/QuipNetwork/quip-miner.git`, branch `v0.3`.
 The repo is public, so builds and CI need no credentials. Pin a rev rather than
 a branch and bump it deliberately; `623af0700d36359687b1e69d866ae782d932a0e9`
 is the current v0.3 head.
